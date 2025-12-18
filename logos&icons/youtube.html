@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>youtube_exercise</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="stylesheet" href="youtube/tools.css">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+        <style>
+            .search {
+                display: block;
+            }
+            .thumbnail1,.thumbnail2,.thumnail3,.thumnail4,.thumnail5,.thumnail6 {
+                width:100%;
+                margin-bottom: 5px;
+            }
+            .t1,.t2,.t3,.t4,.t5,.t6 {
+                width: 100%;
+                font-family: roboto;
+                vertical-align:top;
+                margin-bottom: 35px;
+            }
+            .t1,.t2,.t3,.t4,.t5,.t6,.youtubelogo,.three:hover{
+                cursor: pointer;
+                transition-delay: 50ms;
+            }
+            .t1p1,.t2p1,.t3p1,.t4p1,.t5p1,.t6p1 {
+                color: black;
+                font-size: 14px;
+                font-family: roboto;
+                font-weight: 500;
+                margin-bottom: 10px;
+                margin-top: 10px;
+                padding-right: 0px;
+            }
+            .t1p2,.t1p3,.t2p2,.t2p3,.t3p2,.t3p3,.t4p2,.t4p3,.t5p2,.t5p3,.t6p2,.t6p3 {
+                font-size: 12px;
+                font-family: roboto;
+                margin-bottom: 4px;
+                margin-top: 0px;
+                color: rgb(99, 99, 99);
+            }
+            .t1v2h1img,.t2v2h1img,.t3v2h1img,.t4v2h1img,.t5v2h1img,.t6v2h1img {
+                width: 35px;
+                height: 35px;
+                object-position: center;
+                object-fit: contain;
+                border-radius: 35px;
+            
+            }
+            .video-time {
+                font-family: roboto;
+                font-size: 13px;
+                background-color: black;
+                margin-top: 0px;
+                margin-bottom: 5px;
+                padding: 5px;
+                position: absolute;
+                bottom: 10px;
+                width: 35px;
+                right: 4px;
+                height: 16px;
+                color: white;
+            }
+            .t1v1,.t2v1,.t3v1,.t4v1,.t5v1,.t6v1 {
+                position: relative;
+            }
+            .t1v2,.t2v2,.t3v2,.t4v2,.t5v2,.t6v2 {
+                display: grid;
+                grid-template-columns: 35px 1fr;
+                column-gap: 10px;
+                margin-top: 5px;
+                position: relative;
+            }
+            .body {
+                background-color: rgb(249, 249, 249);
+                height: 3000px;
+            }
+            .header {
+                font-family: roboto;
+                background-color: white;
+                display: flex;
+                flex-direction: row;
+                align-items: center;
+                justify-content: space-between;
+                left: 0px;
+                right: 0px;
+                top: 0px;
+                height: 57px;
+                position: fixed;
+                z-index: 100;
+                border-bottom-width: 1px;
+                border-bottom-style:solid ;
+                border-bottom-color: rgb(227, 225, 225);
+            }
+            .video-grid {
+                display: grid;
+                padding-top:25px ;
+                column-gap: 15px;
+                row-gap: 10px;
+                grid-template-columns: 1fr 1fr 1fr;
+                margin-top: 55px;
+                margin-left: 85px;
+            }
+            .leftsection {
+                display: flex;
+                flex-direction: row;
+                height: 20px;
+            }
+            .middlesection {
+                display: flex;
+                margin-left: 0px;
+                flex-direction: row;
+                width: 470px;
+                justify-content: center;
+                align-items: center;
+            }
+            .rightsection {
+                display: flex;
+                width: 195px;
+                flex-direction: row;
+                height: 30px;
+                align-items: center;
+                justify-content:space-between ;
+                flex-shrink: 0;
+                margin-left: 25px;
+                margin-right: 10px;
+            }
+            .three {
+                height: 20px;
+                width: 24px;
+                margin-left: 25px;
+                margin-right: 25px;
+            }
+            .youtubelogo {
+                height: 20px;
+                width: 88px;
+                margin-right: 60px;
+            }
+            .upload,.ytapps,.notifications {
+                height: 26px;
+            }
+            .me {
+                border-radius: 13px;
+                height: 26px;
+                margin-right: 25px;
+            }
+            .searchbar {
+                display: flex;
+                flex-direction: row;
+                flex: 1;
+                height: 40px;
+                margin-right: 5px;
+            }
+            .box {
+                font-family: roboto;
+                font-size: 16px;
+                border-style: solid;
+                border-width: 1px;
+                border-color: rgb(211, 210, 210);
+                width: 0px;
+                padding-left: 10px;
+                flex: 1;
+            }
+            .searchbutton {
+                display: flex;
+                position: relative;
+                background-color: rgb(238, 238, 238);
+                border-style: solid;
+                border-width: 1px;
+                border-color: rgb(211, 210, 210);
+                width: 65px;
+                justify-content: center;
+                align-items: center;
+            }
+            .searchimage {
+                width: 25px;
+            }
+            .voicesearchbutton {
+                position: relative;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+            }
+            .voicesearch {
+                height: 25px;
+                object-fit: contain;
+            }
+            .voicesearchb {
+                width: 40px;
+                height: 40px;
+                border: none;
+                padding-left: 0px;
+                padding-right: 0px;
+                border-radius: 25px;
+            }
+            .notificationiconnumber {
+                display: flex;
+                position: relative;
+                z-index: 0;
+                justify-content: center;
+                align-items: center;
+            }
+            .number {
+                font-family: roboto;
+                font-size: 11px;
+                position: absolute;
+                top: -1px;
+                right: -3px;
+                padding-left: 4px;
+                margin: 0px;
+                height: 14px;
+                width: 10px;
+                background-color: rgb(209, 19, 19);
+                color: white;
+                border: solid;
+                border-color: white;
+                border-radius: 12px;
+            }
+            .sidebar {
+                display: flex;
+                flex-direction:column;
+                position: fixed;
+                align-items: center;
+                justify-content: top;
+                background-color: white;
+                z-index: 200;
+                top: 57px;
+                left: 0px;
+                bottom: 0px;
+                width: 70px;
+            }
+            .sidebaricon {
+                display: flex;
+                flex-direction: column;
+                align-items:center;
+                justify-content:center;
+                height: 76px;
+                width: 70px;
+            }
+            .sidebaricon:hover {
+                background-color: rgb(227, 227, 227);
+                cursor: pointer;
+            }
+            .icon1,.icon2,.icon3,.icon4,.icon5,.icon6 {
+                width: 25px;
+                object-fit: contain;
+                margin-bottom: 5px;
+            }
+            .text {
+                font-family: roboto;
+                font-size: 10px;
+            }
+            .searchbutton .tooltip, .voicesearchbutton .tooltip, .create .tooltip, .youapps .tooltip, .notificationiconnumber .tooltip  {
+                position: absolute;
+                font-family: roboto;
+                font-size: 13px;
+                z-index: 300;
+                background-color: rgb(102, 101, 101);
+                color: white;
+                border-radius: 3px;
+                padding: 8px;
+                opacity: 0;
+                transition:0.15ms;
+                white-space: nowrap;
+                pointer-events: none;
+            }
+            .notificationiconnumber:hover .tooltip, .searchbutton:hover .tooltip, .voicesearchbutton:hover .tooltip, .create:hover .tooltip, .youapps:hover .tooltip {
+                opacity: 0.9;
+            }
+            .tooltip:hover {
+                opacity: 0;
+            }
+            .create,.youapps,.notificationiconnumber {
+                
+                display: flex;
+                justify-content: center;
+                align-items: center;
+            }
+        </style>
+    </head>
+    <body>
+        <div class="header">
+                <div class="leftsection" >
+                    <div class="three" >
+                        <img src="threelines.svg" >
+                    </div>
+                    <div class="youtubelogo">
+                        <img onclick="openlink('https://www.youtube.com/')" src="youtube-logo.svg">
+                    </div>
+                </div>
+                <div class="middlesection">
+                    <div class="searchbar">
+                        <input class="box" type="text" placeholder="Search">
+                        <button onclick="handleSearch()"
+                         class="searchbutton">
+                            <img class="searchimage" src="search.svg">
+                            <div style="bottom: -50px;" class="tooltip">Search</div>
+                        </button>
+                    </div>
+                    <div class="voicesearchbutton">
+                        <button class="voicesearchb"><img class="voicesearch" src="voice-search-icon.svg"></button>
+                        <div style="bottom: -50px;" class="tooltip">
+                            Search with your voice
+                        </div>
+                    </div>
+                </div>
+                <div class="rightsection">
+                    <div class="create">
+                        <img class="upload" src="upload.svg">
+                        <div style="bottom: -40px;" class="tooltip">Create</div>
+                    </div>
+                    <div class="youapps">
+                        <img class="ytapps" src="youtube-apps.svg">
+                        <div style="bottom: -40px;" class="tooltip">YouTube apps</div>
+                    </div>
+                    <div class="notificationiconnumber"> 
+                        <img class="notifications" src="notifications.svg">
+                        <div class="number">3</div>
+                        <div style="bottom: -55px;" class="tooltip">Notifications</div>
+                    </div>
+                    <img class="me" src="unnamed (1).jpg">
+                </div>
+            </div>
+        <div class="body">
+        <div class="video-grid">
+            <div class="t1">
+                <div class="t1v1">
+                    <img class="thumbnail1" onclick="openlink('https://www.youtube.com/watch?v=n2RNcPRtAiY')" src="thumbnails&channelIm/t1i1.webp">
+                    <div class="video-time">14:20</div>
+                </div>
+                <div class="t1v2">
+                    <div class="t1v2h1">
+                        <img class="t1v2h1img" onclick="openlink('https://www.youtube.com/watch?v=n2RNcPRtAiY')" src="thumbnails&channelIm/t1i2.jpeg">
+                    </div>
+                    <div class="t1v2h2" onclick="openlink(https://www.youtube.com/watch?v=n2RNcPRtAiY)">
+                        <p class="t1p1">Talking Tech and AI with Google CEO Sundar Pichai!</p>
+                        <p class="t1p2">Marques Brownlee</p>
+                        <p class="t1p3"> 3.4M views · 6 months ago </p>
+                    </div>
+                </div>
+            </div>
+            <div class="t2">
+                <div class="t2v1">
+                    <img class="thumbnail2" onclick="openlink('https://www.youtube.com/watch?v=mP0RAo9SKZk')" src="thumbnails&channelIm/t2i1.webp">
+                    <div class="video-time">08:22</div>
+                </div>
+                <div class="t2v2">
+                    <div class="t2v2h1">
+                        <img class="t2v2h1img" onclick="openlink('https://www.youtube.com/c/markiplier')" src="thumbnails&channelIm/t2i2.jpg">
+                    </div>
+                    <div class="t2v2h2" onclick="openlink('https://www.youtube.com/watch?v=mP0RAo9SKZk')">
+                        <p class="t2p1">Try Not To Laugh Challenge #9</p>
+                        <p class="t2p2">Markiplier</p>
+                        <p class="t2p3">19M views · 4 years ago</p>
+                    </div>
+                </div>
+            </div>
+            <div class="t3">
+                <div class="t3v1">
+                    <img class="thumnail3" onclick="openlink('https://www.youtube.com/watch?v=FgjPQQeTh1w')" src="thumbnails&channelIm/t3i1.webp">
+                    <div class="video-time">09:13</div>
+                </div>
+                <div class="t3v2">
+                    <div class="t3v2h1">
+                        <img class="t3v2h1img" onclick="openlink('https://www.youtube.com/user/SSSniperWolf')" src="thumbnails&channelIm/t3i2.jpeg">
+                    </div>
+                    <div class="t3v2h2" onclick="openlink('https://www.youtube.com/watch?v=FgjPQQeTh1w')">
+                        <p class="t3p1">Crazy Tik Tok Taken Moments Before DISASTER</p>
+                        <p class="t3p2">SSSmiperWolf</p>
+                        <p class="t3p3">12M views · 1 year ago</p>
+                    </div>
+                </div>
+            </div>
+            <div class="t4">
+                <div class="t4v1">
+                    <img class="thumnail4" onclick="openlink('https://www.youtube.com/watch?v=094y1Z2wpJg')" src="thumbnails&channelIm/t4i1.webp">
+                    <div class="video-time">22:09</div>
+                </div>
+                <div class="t4v2">
+                    <div class="t4v2h1">
+                        <img class="t4v2h1img" onclick="openlink('https://www.youtube.com/@veritasium')" src="thumbnails&channelIm/t4i2.jpeg">
+                    </div>
+                    <div class="t4v2h2" onclick="openlink('https://www.youtube.com/watch?v=mP0RAo9SKZkhttps://www.youtube.com/watch?v=094y1Z2wpJg')">
+                        <p class="t4p1">The Simplest Math Problem No One Can Solve - Collatz Conjecture</p>
+                        <p class="t4p2">Veritasium</p>
+                        <p class="t4p3">18M views · 4 months ago</p>
+                    </div>
+                </div>
+            </div>
+            <div class="t5">
+                <div class="t5v1">
+                    <img class="thumnail5" onclick="openlink('https://www.youtube.com/watch?v=86CQq3pKSUw')" src="thumbnails&channelIm/t5i1.webp">
+                    <div class="video-time">11:17</div>
+                </div>
+                <div class="t5v2">
+                    <div class="t5v2h1">
+                        <img class="t5v2h1img" onclick="openlink('https://www.youtube.com/c/CSDojo')" src="thumbnails&channelIm/t5i2.jpeg">
+                    </div>
+                    <div class="t5v2h2" onclick="openlink('https://www.youtube.com/watch?v=86CQq3pKSUw')">
+                        <p class="t5p1">Kadane's Algorith, to Maximum Sum Subarray Problem</p>
+                        <p class="t5p2">CS Dojo</p>
+                        <p class="t5p3">519k views · 5 years ago</p>
+                    </div>
+                </div>
+            </div>
+            <div class="t6">
+            <div class="t6v1">
+                <img class="thumnail6" onclick="openlink('https://www.youtube.com/watch?v=yXWw0_UfSFg')" src="thumbnails&channelIm/t6i1.webp">
+                <div class="video-time">19:59</div>
+            </div>
+            <div class="t6v2">
+                <div class="t6v2h1">
+                    <img class="t6v2h1img" onclick="openlink('https://www.youtube.com/channel/UCX6OQ3DkcsbYNE6H8uQQuVA')" src="thumbnails&channelIm/t6i2.jpeg">
+                </div>
+                <div class="t6v2h2" onclick="openlink('https://www.youtube.com/watch?v=yXWw0_UfSFg')">
+                    <p class="t6p1">Anything You Can Fit In The Circle I'll Pay For</p>
+                    <p class="t6p2">MrBeast</p>
+                    <p class="t6p3">141M views · 1 year ago</p>
+                </div>
+            </div>
+        </div>
+        </div>
+        </div>
+        <div class="sidebar">
+            <div class="sidebaricon">
+                <img class="icon1" src="icon1.svg">
+                <div class="text">Home</div>
+            </div>
+            <div class="sidebaricon">
+                <img class="icon2" src="icon2.svg">
+                <div class="text">Explore</div>
+            </div>
+            <div class="sidebaricon">
+                <img class="icon3" src="icon3.svg">
+                <div class="text">Subsrciptions</div>
+            </div>
+            <div class="sidebaricon">
+                <img class="icon4" src="icon4.svg">
+                <div class="text">Originals</div>
+            </div>
+            <div class="sidebaricon">
+                <img class="icon5" src="icon5.svg">
+                <div class="text">YouTube Music</div>
+            </div>
+            <div class="sidebaricon">
+                <img class="icon6" src="icon6.svg">
+                <div class="text">Library</div>
+            </div>
+        </div>
+        <script src="youtubescript.js"></script>
+    </body>
+    
+</html>
